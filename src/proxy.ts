@@ -5,6 +5,7 @@ import { features } from "@/lib/config";
 
 const COOKIE_NAME = "admin_session";
 const MAX_AGE_MS = 60 * 60 * 24 * 7 * 1000;
+const ADMIN_HOME = "/admin/projects";
 
 function sign(value: string, secret: string) {
   return createHmac("sha256", secret).update(value).digest("base64url");
@@ -33,12 +34,18 @@ export function proxy(request: NextRequest) {
     return new NextResponse("Not found", { status: 404 });
   }
 
+  const signedIn = isValidToken(request.cookies.get(COOKIE_NAME)?.value);
+
   if (pathname === "/admin/login") {
-    return NextResponse.next();
+    if (!signedIn) return NextResponse.next();
+    // Already signed in: go where the login was meant to lead, if that is
+    // inside the admin area, otherwise to the admin home.
+    const from = request.nextUrl.searchParams.get("from") ?? "";
+    const target = /^\/admin(\/|$)/.test(from) && !from.startsWith("/admin/login") ? from : ADMIN_HOME;
+    return NextResponse.redirect(new URL(target, request.url));
   }
 
-  const token = request.cookies.get(COOKIE_NAME)?.value;
-  if (!isValidToken(token)) {
+  if (!signedIn) {
     const loginUrl = new URL("/admin/login", request.url);
     loginUrl.searchParams.set("from", pathname);
     return NextResponse.redirect(loginUrl);
