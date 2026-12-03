@@ -484,6 +484,10 @@ docker-compose.yml    local Postgres with pgvector
 * [Anime.js](https://animejs.com) for the motion (MIT).
 * Built on Next.js, React, Prisma, pgvector, Tailwind CSS, OpenAI, mcp-handler, unpdf and mammoth.
 
+## Contributing
+
+Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run and the rules of the codebase.
+
 ## Licence
 
 Free and open source.
