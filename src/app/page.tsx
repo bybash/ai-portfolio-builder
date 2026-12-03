@@ -4,6 +4,7 @@ import { CornerDownRight } from "lucide-react";
 
 import { CollapsibleTagRow } from "@/components/collapsible-tag-row";
 import { AiPanel } from "@/components/ai-panel";
+import { Announcements, resolveAnnouncements } from "@/components/announcements";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -64,14 +65,26 @@ export default async function Home() {
     (name) => !(stackHide as string[]).includes(name),
   );
   const showAi = features.chat || features.fitCheck || features.mcp;
+  // From md up the hero is centred in the first screen. With the announcement
+  // strip, the strip takes the top row, and two flexible rows centre the rest
+  // in the space below it.
+  const announcements = await resolveAnnouncements(site, features);
+  const hasAnnouncements = announcements.length > 0;
+  const heroGrid = hasAnnouncements
+    ? { section: "md:grid-rows-[auto_1fr_auto_auto_1fr]", text: "md:row-start-3", photo: "md:row-start-3", nav: "md:row-start-4" }
+    : { section: "md:content-center", text: "", photo: "md:row-start-1", nav: "" };
 
   return (
     <div className="flex flex-1 flex-col text-foreground">
       <PersonJsonLd />
       <SiteHeader />
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-6">
-        <section className="relative grid grid-cols-1 gap-8 py-16 md:min-h-[calc(100svh-6.5rem)] md:grid-cols-[1fr_300px] md:content-center md:gap-x-10 md:gap-y-5 md:pt-10 md:pb-16">
-          <div className="relative w-full justify-self-center text-center md:justify-self-start md:text-left">
+        <section className={`relative grid grid-cols-1 gap-8 py-16 md:min-h-[calc(100svh-6.5rem)] md:grid-cols-[1fr_300px] ${heroGrid.section} md:gap-x-10 md:gap-y-5 md:pt-10 md:pb-16`}>
+          {/* What's new (site.config.ts: announcements): a row of its own above the
+              hero, centred on phones and at the right, under the header's icons,
+              from md up. In the flow, so it never covers the photo. */}
+          <Announcements items={announcements} site={site} className="mb-4 flex justify-center md:col-span-2 md:row-start-1 md:mb-0 md:justify-end" />
+          <div className={`relative w-full justify-self-center text-center md:justify-self-start md:text-left ${heroGrid.text}`}>
             {/* The "thinking" status the hero shows before its text streams in (motion.tsx). */}
             <p
               data-motion="hero-thinking"
@@ -142,7 +155,7 @@ export default async function Home() {
           </div>
 
           {/* On wide screens the photo fills the hero's full height, beside the text and buttons. */}
-          <div className="justify-self-center md:col-start-2 md:row-start-1 md:row-span-2 md:w-full md:self-stretch">
+          <div className={`justify-self-center md:col-start-2 md:row-span-2 md:w-full md:self-stretch ${heroGrid.photo}`}>
             <div data-motion="photo" className="relative size-56 overflow-hidden rounded-xl border border-border shadow-brutal md:size-auto md:h-full md:max-h-[30rem] md:min-h-80 md:w-full">
               <Image
                 src={person.photo}
@@ -174,7 +187,7 @@ export default async function Home() {
           </div>
 
           {/* Follow-up chips, like the suggested replies after an AI chat answer. */}
-          <nav aria-label="Suggested next steps" className="flex flex-wrap justify-center gap-2 md:justify-start">
+          <nav aria-label="Suggested next steps" className={`flex flex-wrap justify-center gap-2 md:justify-start ${heroGrid.nav}`}>
             {hero.followUps.map((f, i) => {
               const href = f.href === "mailto:" ? (contact.email ? `mailto:${contact.email}` : null) : f.href;
               if (!href) return null;
