@@ -12,6 +12,15 @@ import { type Theme, themes } from "./themes";
 
 export type SiteConfig = typeof siteConfig;
 
+// One message in the home page's announcement strip (announcements below).
+export type AnnouncementItem =
+  // Something you write yourself: a new project, repo, talk or release.
+  | { kind: string; title: string; description: string; href: string }
+  // Filled from your newest published blog post: its title, its link and the
+  // first sentence of its summary (title and description can override them).
+  // Skipped while the blog is off, or once the post is older than maxAgeDays.
+  | { from: "latest-post"; kind: string; title?: string; description?: string; maxAgeDays?: number };
+
 export const siteConfig = {
   // Public URL of the deployed site, no trailing slash. Used for SEO,
   // share images, the MCP connect command and the CV link the MCP returns.
@@ -110,6 +119,24 @@ export const siteConfig = {
   // Optional dark palette. When set, the site follows the visitor's system
   // setting and the header gets a light / dark switch. Set to null to turn it off.
   darkTheme: themes.gradientDark as Theme | null,
+
+  // A small strip at the top right of the home page for what is new, or what
+  // you want to point people to: a round pixel badge with a short word in it,
+  // in the pixel logo's colours, and a line that flaps over to the next item
+  // every few seconds (it pauses while the visitor hovers or focuses it). It
+  // comes in with the header's links. Leave items empty to hide it.
+  announcements: {
+    // The word in the badge: up to about 5 letters, A to Z, 0 to 9, ! and +.
+    badge: "NEW",
+    // How long each item stays before the next one flaps in.
+    seconds: 6,
+    items: [
+      // Shows your newest blog post for its first 30 days, once the blog is on.
+      { from: "latest-post", kind: "Blog post", maxAgeDays: 30 },
+      // Add your own, for example:
+      // { kind: "Repo", title: "my-tool", description: "One sentence about it.", href: "/projects/my-tool" },
+    ] as AnnouncementItem[],
+  },
 
   hero: {
     // Chip above the headline, and extra chips after it. Leave both empty to

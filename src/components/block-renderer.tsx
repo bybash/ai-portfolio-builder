@@ -98,6 +98,8 @@ const aspectClass: Record<string, string> = {
   "16:9": "aspect-video",
   "1:1": "aspect-square",
   "4:3": "aspect-[4/3]",
+  // "fit" grows to the embedded page's height; 16:9 until it has loaded.
+  fit: "aspect-video",
 };
 
 // Same-site paths (like /embed/video.html) are always allowed. Other URLs must
@@ -138,6 +140,7 @@ function EmbedBlock({ data }: { data: unknown }) {
         src={url}
         title={caption ?? "Embedded content"}
         aspectClassName={aspectClass[aspectRatio]}
+        fitContent={aspectRatio === "fit" && url.startsWith("/") && !url.startsWith("//")}
       />
       {caption ? (
         <figcaption className="mt-2 text-sm text-muted-foreground">

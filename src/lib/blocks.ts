@@ -38,7 +38,7 @@ export const codeBlockSchema = z.object({
 // "/embed/..." link), not a page URL to paste raw HTML into.
 export const embedBlockSchema = z.object({
   url: z.string(),
-  aspectRatio: z.enum(["16:9", "1:1", "4:3"]).default("16:9"),
+  aspectRatio: z.enum(["16:9", "1:1", "4:3", "fit"]).default("16:9"),
   caption: z.string().optional(),
 });
 

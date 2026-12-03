@@ -98,6 +98,8 @@ Off until you switch it on (`blog` in [Feature flags](#feature-flags)), so you c
 ### And also
 
 * **Pixel buttons** that match the logo, and a full-screen hero on desktop with a scroll hint, readable streaming and a photo that starts blurred. While the hero plays, the header shows only the logo.
+* **A "what's new" strip.** A small strip under the header's icons with a round pixel badge ("NEW", in your pixel logo's colours) and a line that flaps over, letter by letter, to the next item every few seconds. Point it at a new project, repo or talk, or let it show your newest blog post on its own. Set it up in `announcements` in `site.config.ts`; with no items it is hidden.
+* **Embeds that fit.** An embed block with "Fit the page" grows to the height of a page on your own site, such as an interactive demo in `public/projects/<slug>/`, so its controls never scroll inside the frame.
 * **Email links that always do something.** When no mail app opens, the address is copied and a note says so.
 * **Project banners.** A project with `logo.svg` or `logo.png` (and an optional `logo-dark` variant) in `public/projects/<slug>/` opens with its logo on a soft gradient; others open with a cropped cover.
 * **A session block.** Beside the logo, terminal-style lines: name and version, the role, and a working directory that follows the page (`~/odile/projects`).

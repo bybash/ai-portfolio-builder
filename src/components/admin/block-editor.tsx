@@ -291,6 +291,7 @@ function BlockFields({
               <option value="16:9">16:9 (video)</option>
               <option value="1:1">1:1 (square)</option>
               <option value="4:3">4:3</option>
+              <option value="fit">Fit the page (this site&apos;s own pages)</option>
             </select>
           </div>
           <div className="flex flex-col gap-1.5">
